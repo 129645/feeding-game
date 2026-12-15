@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe8cf"/>
+      <stop offset=".55" stop-color="#b9cfa2"/>
+      <stop offset="1" stop-color="#6f9662"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".72" cy=".16" r=".35">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="800" fill="url(#sky)"/>
+  <rect width="400" height="800" fill="url(#sun)"/>
+  <!-- 遠景樹林 -->
+  <g fill="#9dbb88">
+    <path d="M0 520 q40 -80 80 -20 q30 -90 80 -30 q40 -70 90 -10 q50 -90 90 -20 q30 -40 60 -10 V800 H0z"/>
+  </g>
+  <!-- 中景樹 -->
+  <g fill="#6f9662">
+    <rect x="52" y="430" width="10" height="250"/>
+    <ellipse cx="57" cy="430" rx="48" ry="70"/>
+    <rect x="300" y="400" width="12" height="280"/>
+    <ellipse cx="306" cy="400" rx="56" ry="82"/>
+    <path d="M0 640 q60 -70 130 -20 q60 -60 140 -10 q70 -50 130 0 V800 H0z"/>
+  </g>
+  <!-- 近景草叢 -->
+  <g fill="#3f6b45">
+    <path d="M0 700 q30 -40 60 -10 q20 -50 50 -10 q30 -40 60 0 q30 -50 70 -5 q30 -40 60 -5 q30 -45 60 -5 q20 -20 40 -5 V800 H0z"/>
+  </g>
+  <g fill="#2f5638">
+    <path d="M-10 760 q20 -70 30 -110 q8 50 6 110z"/>
+    <path d="M20 770 q10 -60 34 -90 q-2 50 -14 90z"/>
+    <path d="M380 770 q-10 -60 -34 -90 q2 50 14 90z"/>
+    <path d="M410 760 q-20 -70 -30 -110 q-8 50 -6 110z"/>
+  </g>
+  <!-- 上方垂下的葉子 -->
+  <g fill="#3f6b45">
+    <path d="M0 0 h140 q-20 40 -60 50 q-10 30 -50 40 q-20 -10 -30 -30z"/>
+    <path d="M270 0 h130 v90 q-30 -6 -40 -36 q-50 -6 -90 -54z"/>
+  </g>
+  <g fill="#557f4f">
+    <path d="M110 0 q10 40 -14 70 q-10 -30 14 -70z"/>
+    <path d="M300 0 q-14 36 6 66 q16 -30 -6 -66z"/>
+    <path d="M30 40 q-4 40 -26 56 q-4 -34 26 -56z"/>
+  </g>
+</svg>

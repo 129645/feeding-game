@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="餵食遊戲">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<title>叢林餵食大作戰｜區辨及衝動控制遊戲</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 首頁 -->
+  <section class="screen" id="s-home">
+    <div class="home-wrap">
+      <div class="brand">
+        <div class="brand-leaf" data-art="leaf"></div>
+        <h1>叢林餵食大作戰</h1>
+        <p class="sub">區辨及衝動控制遊戲</p>
+      </div>
+      <div class="card intro">
+        <h2>遊戲簡介</h2>
+        <p>森林裡的動物肚子餓了！看到動物出現，就要<strong>馬上</strong>按下牠愛吃的食物。</p>
+        <ul class="pairs">
+          <li><span class="pic" data-art="tiger"></span><span class="arrow">→</span><span class="pic" data-art="chicken"></span><span class="pair-txt">老虎吃雞肉</span></li>
+          <li><span class="pic" data-art="dog"></span><span class="arrow">→</span><span class="pic" data-art="can"></span><span class="pair-txt">狗吃狗罐頭</span></li>
+          <li><span class="pic" data-art="bear"></span><span class="arrow">→</span><span class="pic" data-art="honey"></span><span class="pair-txt">熊吃蜂蜜</span></li>
+        </ul>
+        <p class="hint">如果同時出現兩隻動物，兩樣食物都要按到喔！</p>
+      </div>
+      <div class="roles">
+        <button class="btn btn-primary" id="btn-teacher">我是老師</button>
+        <button class="btn btn-secondary" id="btn-student">我是學生</button>
+      </div>
+      <p class="mode-badge" id="mode-badge"></p>
+    </div>
+  </section>
+
+  <!-- 老師：房間 -->
+  <section class="screen" id="s-t-lobby">
+    <header class="topbar"><button class="link" data-act="t-close">‹ 回首頁</button><span>老師</span></header>
+    <div class="scroll">
+      <div class="card center">
+        <p class="label">房間號碼</p>
+        <p class="room-code" id="t-code">----</p>
+        <div class="qr" id="t-qr"></div>
+        <p class="hint" id="t-qr-hint">請學生用手機掃描，或輸入房間號碼</p>
+      </div>
+      <div class="card">
+        <p class="label">遊戲時間</p>
+        <div class="seg" id="t-duration">
+          <button data-v="1">1 分</button><button data-v="2">2 分</button><button data-v="3" class="on">3 分</button><button data-v="4">4 分</button><button data-v="5">5 分</button>
+        </div>
+        <p class="label">出題方式</p>
+        <div class="seg seg-2" id="t-mode">
+          <button data-v="custom" class="on">自行出題</button><button data-v="system">系統出題</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="label">已加入的學生（<span id="t-count">0</span> 人）</p>
+        <ul class="players" id="t-players"><li class="empty">等待學生加入…</li></ul>
+      </div>
+    </div>
+    <footer class="bottom"><button class="btn btn-primary wide" id="btn-start" disabled>開始遊戲</button></footer>
+  </section>
+
+  <!-- 老師：進行中 -->
+  <section class="screen" id="s-t-play">
+    <header class="topbar"><span id="t-mode-label">自行出題</span><span class="timer" id="t-timer">0:00</span></header>
+    <div class="t-status">
+      <p>已出 <strong id="t-qcount">0</strong> 題</p>
+      <p class="last" id="t-last">按下動物就會出現在學生畫面</p>
+    </div>
+    <div class="t-system" id="t-system">
+      <div class="pulse"></div>
+      <p>系統出題中…</p>
+      <p class="hint">請保持這支手機的螢幕亮著</p>
+    </div>
+    <div class="t-pad" id="t-pad">
+      <button class="animal-btn" data-animal="tiger"><span data-art="tiger"></span><b>老虎</b></button>
+      <button class="animal-btn" data-animal="dog"><span data-art="dog"></span><b>狗</b></button>
+      <button class="animal-btn" data-animal="bear"><span data-art="bear"></span><b>熊</b></button>
+    </div>
+    <footer class="bottom"><button class="btn btn-ghost wide" id="btn-stop">提早結束</button></footer>
+  </section>
+
+  <!-- 老師：結果 -->
+  <section class="screen" id="s-t-result">
+    <header class="topbar"><span>遊戲結果</span><span class="hint" id="t-collect"></span></header>
+    <div class="scroll">
+      <div class="card">
+        <table class="result">
+          <thead><tr><th>排名</th><th>姓名</th><th>答對率</th><th>平均<br>反應</th></tr></thead>
+          <tbody id="t-result-body"></tbody>
+        </table>
+      </div>
+      <div class="card small-text">
+        <p><strong>判斷方式</strong></p>
+        <p>答對率 80% 以上算「高」。<span id="t-basis"></span></p>
+        <table class="matrix">
+          <tr><th></th><th>反應快</th><th>反應慢</th></tr>
+          <tr><th>答對率高</th><td>OK</td><td>疑似反應力不佳</td></tr>
+          <tr><th>答對率低</th><td>疑似衝動控制不佳</td><td>疑似視覺區辨力不佳</td></tr>
+        </table>
+        <p>綜合排名：答對率高的在前；答對率相同時，反應快的在前。</p>
+        <p>平均反應：所有有按的題目（含按錯）從動物出現到按下的平均秒數。</p>
+        <p class="warn">此結果僅供課堂觀察參考，不是醫療診斷。</p>
+      </div>
+    </div>
+    <footer class="bottom row">
+      <button class="btn btn-ghost" id="btn-csv">下載結果</button>
+      <button class="btn btn-primary" id="btn-again">再玩一場</button>
+    </footer>
+  </section>
+
+  <!-- 學生：加入 -->
+  <section class="screen" id="s-s-join">
+    <header class="topbar"><button class="link" data-act="home">‹ 回首頁</button><span>學生</span></header>
+    <div class="scroll">
+      <div class="card">
+        <label class="label" for="s-name">你的名字（或座號）</label>
+        <input id="s-name" maxlength="12" autocomplete="off" placeholder="例如：5號 小明">
+        <label class="label" for="s-room">房間號碼</label>
+        <input id="s-room" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 位數字">
+        <p class="error" id="s-error"></p>
+      </div>
+    </div>
+    <footer class="bottom"><button class="btn btn-primary wide" id="btn-join">加入遊戲</button></footer>
+  </section>
+
+  <!-- 學生：等待 -->
+  <section class="screen forest" id="s-s-wait">
+    <div class="wait-wrap">
+      <div class="card center">
+        <p class="big" id="s-hello">嗨！</p>
+        <p id="s-wait-msg">等老師開始…</p>
+        <ul class="pairs compact">
+          <li><span class="pic" data-art="tiger"></span><span class="arrow">→</span><span class="pic" data-art="chicken"></span></li>
+          <li><span class="pic" data-art="dog"></span><span class="arrow">→</span><span class="pic" data-art="can"></span></li>
+          <li><span class="pic" data-art="bear"></span><span class="arrow">→</span><span class="pic" data-art="honey"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 學生：遊戲 -->
+  <section class="screen forest" id="s-s-play">
+    <header class="topbar glass"><span id="s-name-label"></span><span class="timer" id="s-timer">0:00</span></header>
+    <div class="stage" id="stage"></div>
+    <div class="food-bar">
+      <button class="food-btn" data-food="chicken"><span data-art="chicken"></span><b>公雞</b></button>
+      <button class="food-btn" data-food="can"><span data-art="can"></span><b>狗罐頭</b></button>
+      <button class="food-btn" data-food="honey"><span data-art="honey"></span><b>蜂蜜</b></button>
+    </div>
+  </section>
+
+  <!-- 學生：結束 -->
+  <section class="screen forest" id="s-s-end">
+    <div class="wait-wrap">
+      <div class="card center">
+        <p class="big">遊戲結束，辛苦了！</p>
+        <p id="s-end-msg"></p>
+        <p class="hint">等老師開始下一場…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 訊息 -->
+  <section class="screen" id="s-msg">
+    <div class="wait-wrap">
+      <div class="card center">
+        <p class="big" id="msg-text"></p>
+        <button class="btn btn-primary" data-act="home">回首頁</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="rotate"><div><div class="rot-icon">📱</div><p>請把手機轉成直的</p></div></div>
+</div>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/net.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
