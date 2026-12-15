@@ -18,4 +18,12 @@
     appId: "1:123456:web:abcdef"
   };
 */
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDgfehyqBjx2SiZ8O_jo4boE2i_NOfXvDA",
+  authDomain: "feeding-game-6626a.firebaseapp.com",
+  databaseURL: "https://feeding-game-6626a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "feeding-game-6626a",
+  storageBucket: "feeding-game-6626a.firebasestorage.app",
+  messagingSenderId: "20452910770",
+  appId: "1:20452910770:web:2453bf20ed3ad1e2bd0bab"
+};
