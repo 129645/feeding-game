@@ -102,6 +102,20 @@
     honey: { name: '蜂蜜' }
   };
 
+  // 使用老師提供的圖片（assets/img/），上面的手繪圖留作備用
+  var IMG_VER = '3';
+  ['tiger', 'dog', 'bear', 'chicken', 'can', 'honey'].forEach(function (k) {
+    ART[k] = '<img src="assets/img/' + k + '.webp?v=' + IMG_VER + '" alt="" draggable="false">';
+  });
+  // 先把圖片載好，避免第一次出題時圖片還沒出現就開始計時
+  ART.preload = function () {
+    return Promise.all(['tiger', 'dog', 'bear', 'chicken', 'can', 'honey'].map(function (k) {
+      var im = new Image();
+      im.src = 'assets/img/' + k + '.webp?v=' + IMG_VER;
+      return (im.decode ? im.decode() : Promise.resolve()).catch(function () {});
+    }));
+  };
+
   window.ART = ART;
   window.ANIMALS = ANIMALS;
   window.FOODS = FOODS;

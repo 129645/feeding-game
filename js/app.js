@@ -585,6 +585,7 @@
   }
 
   function bind() {
+    if (ART.preload) ART.preload();
     paintArt(document);
     $('#btn-teacher').addEventListener('click', teacherOpen);
     $('#btn-student').addEventListener('click', studentOpen);
